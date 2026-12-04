@@ -777,6 +777,7 @@ a.menu__item { transition: opacity var(--t-fast) ease; }
 
 
 .feature__art {
+  display: none;              /* на телефоне карточка без стрелок */
   position: absolute;
   left: 0;
   bottom: 0;
@@ -789,7 +790,7 @@ a.menu__item { transition: opacity var(--t-fast) ease; }
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 32px 20px 300px;   /* на телефоне стрелки уходят под авторов */
+  padding: 32px 20px 40px;
 }
 
 .feature__desc {
@@ -809,6 +810,7 @@ a.menu__item { transition: opacity var(--t-fast) ease; }
   .feature { min-height: 563px; }
 
   .feature__art {
+    display: block;
     top: 0;
     width: calc(50% + 2px);
     height: 100%;
