@@ -1715,14 +1715,14 @@ html { scroll-behavior: smooth; }
     font-weight: var(--fw-medium);
     pointer-events: none;
     opacity: 0;
-    transform: translate(var(--x, 0), var(--y, 0)) translate(16px, 18px) scale(.8);
+    transform: translate(var(--x, 0), var(--y, 0)) translate(28px, 18px) scale(.8);
     transform-origin: left top;
     transition: opacity .25s ease, transform .35s var(--ease-out);
   }
 
   .soon-cursor.is-on {
     opacity: 1;
-    transform: translate(var(--x, 0), var(--y, 0)) translate(16px, 18px);
+    transform: translate(var(--x, 0), var(--y, 0)) translate(28px, 18px);
   }
 }
 
