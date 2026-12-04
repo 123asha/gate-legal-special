@@ -50,7 +50,7 @@
   --fw-medium: 500;
 
   /* type scale */
-  --fs-hero: 42px;            /* H1 первого экрана лендинга */
+  --fs-hero: 36px;            /* H1 первого экрана лендинга */
   --fs-display: 36px;         /* H1 */
   --fs-h2: 32px;              /* H2: заголовки разделов */
   --fs-title: 24px;           /* заголовок материала в списке, имя автора */
@@ -588,8 +588,8 @@ a.menu__item { transition: opacity var(--t-fast) ease; }
   flex-direction: column;
   justify-content: space-between;
   gap: 36px;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: 115vh;          /* на телефоне чуть выше экрана: иллюстрации больше места */
+  min-height: 115svh;
   padding-top: calc(var(--header-h) + 52px);
   padding-bottom: 52px;
 }
@@ -640,7 +640,8 @@ a.menu__item { transition: opacity var(--t-fast) ease; }
   margin: 0 -12px -8px 0;
 }
 
-.hero__scroll-icon { width: 16px; height: 22px; }
+.hero__scroll-icon { width: 12px; height: 17px; }
+@media (min-width: 1024px) { .hero__scroll-icon { width: 16px; height: 22px; } }
 
 @media (prefers-reduced-motion: no-preference) {
   .hero__scroll-icon { animation: nudge 2.4s var(--ease-out) infinite; }
@@ -1329,7 +1330,7 @@ a.menu__item { transition: opacity var(--t-fast) ease; }
 }
 
 .ig-stat__value {
-  font-size: var(--fs-hero);
+  font-size: max(42px, var(--fs-hero));
   line-height: 1;
   letter-spacing: -.03em;
 }
