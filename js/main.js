@@ -268,7 +268,7 @@
       factory.appendChild(fly);
 
       /* дуга: вверх над целью, затем вниз в неё; овощи кувыркаются, банки лишь наклоняются */
-      var peak = Math.min(dy, 0) - (sink ? 120 : 160);
+      var peak = Math.min(dy, 0) - (sink ? 120 : 130);
       var k = sink ? .2 : 1;
       var rot = function (deg) { return ' rotate(' + deg * k + 'deg)'; };
       var flight = fly.animate([
