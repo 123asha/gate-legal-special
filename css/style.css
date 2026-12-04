@@ -958,9 +958,9 @@ a.menu__item { transition: opacity var(--t-fast) ease; }
 
 .a-hero__art {
   position: absolute;
-  left: 0;
+  right: 0;                   /* на телефоне впритык к правому краю */
   bottom: 0;
-  width: 390px;
+  width: min(390px, 100%);
   max-width: none;
 }
 
@@ -1039,6 +1039,71 @@ a.menu__item { transition: opacity var(--t-fast) ease; }
 }
 
 .toc { display: none; }
+
+/* Телефон: оглавление открывается кнопкой «Содержание» слева внизу,
+   на одном уровне со стрелкой «наверх» */
+.toc-btn { display: none; }
+
+@media (max-width: 1023px) {
+  .js .toc-btn {
+    position: fixed;
+    left: var(--pad);
+    bottom: var(--pad);
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 20px 2px;
+    border-radius: 40px;
+    background: var(--c-ink);
+    color: var(--c-paper);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity .4s ease, transform .4s var(--ease-out), visibility 0s linear .4s;
+  }
+
+  .js .toc-btn.is-shown {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .toc-btn svg { width: 12px; height: 8px; margin-top: 2px; transition: transform .3s var(--ease-out); }
+  .toc-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+  .js .toc {
+    position: fixed;
+    left: var(--pad);
+    right: var(--pad);
+    bottom: calc(var(--pad) + 56px);
+    z-index: 21;
+    display: block;
+    max-height: calc(100vh - 160px);
+    max-height: calc(100dvh - 160px);
+    overflow-y: auto;
+    padding: 20px;
+    border-radius: 20px;
+    background: var(--c-bg);    /* серая плашка на белой статье */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity .3s ease, transform .3s var(--ease-out), visibility 0s linear .3s;
+  }
+
+  .js .toc.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .toc ol { display: flex; flex-direction: column; gap: 16px; }
+  .toc a { display: block; opacity: var(--o-faint); }
+  .toc a[aria-current="true"] { opacity: 1; }
+}
 
 @media (min-width: 1024px) {
   .a-layout {

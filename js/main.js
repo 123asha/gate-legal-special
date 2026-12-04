@@ -129,6 +129,50 @@
 
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  /* Телефон: кнопка «Содержание» открывает оглавление статьи -------------- */
+
+  var tocNav = document.querySelector('[data-toc]');
+  var tocBtn = null;
+
+  if (tocNav) {
+    tocNav.id = tocNav.id || 'article-toc';
+    tocBtn = document.createElement('button');
+    tocBtn.type = 'button';
+    tocBtn.className = 'toc-btn t-text';
+    tocBtn.setAttribute('aria-controls', tocNav.id);
+    tocBtn.setAttribute('aria-expanded', 'false');
+    tocBtn.innerHTML = 'Содержание <svg aria-hidden="true" focusable="false" viewBox="0 0 12 8" fill="none"><path d="M1 6.5L6 1.5L11 6.5" stroke="currentColor" stroke-width="1.6"/></svg>';
+    document.body.appendChild(tocBtn);
+
+    var setToc = function (open) {
+      tocNav.classList.toggle('is-open', open);
+      tocBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    tocBtn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setToc(!tocNav.classList.contains('is-open'));
+    });
+    tocNav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) setToc(false);
+    });
+    document.addEventListener('click', function (e) {
+      if (!tocNav.contains(e.target)) setToc(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setToc(false);
+    });
+
+    var layout = document.querySelector('.a-layout');
+    var showTocBtn = function () {
+      var r = layout.getBoundingClientRect();
+      var on = r.top < window.innerHeight * 0.5 && r.bottom > window.innerHeight * 0.5;
+      tocBtn.classList.toggle('is-shown', on);
+      if (!on) setToc(false);
+    };
+    window.addEventListener('scroll', showTocBtn, { passive: true });
+    showTocBtn();
+  }
+
   /* Кнопка «наверх» -------------------------------------------------------- */
 
   var toTop = document.querySelector('[data-to-top]');
