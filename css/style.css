@@ -33,7 +33,7 @@
   --c-paper: #fff;
   --c-bg: #e0e2e8;            /* серый фон страницы, плашек, шапки статьи */
   --c-accent: #0d3eff;        /* синий бренда */
-  --c-card: #d5d8df;          /* карточка статьи на лендинге — чуть темнее фона */
+  --c-card: #c8ccd5;          /* карточка статьи на лендинге — темнее фона */
   --c-avatar: #ced1d9;        /* подложка аватара */
   --c-line: #bfc2ca;          /* разделители списков и шапки */
   --c-line-soft: rgb(0 0 0 / .1); /* линии заголовков, футера, таблицы */
@@ -142,6 +142,7 @@ body {
 
 /* Иллюстрации шире экрана не дают сдвигать страницу свайпом вбок */
 html, body { overflow-x: hidden; }
+body { position: relative; }   /* Safari на iPhone иначе не обрезает по ширине */
 @supports (overflow: clip) { html, body { overflow-x: clip; } }
 
 :focus-visible {
