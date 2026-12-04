@@ -555,12 +555,14 @@ a.menu__item { transition: opacity var(--t-fast) ease; }
   position: absolute;
   inset: 0;
   overflow: hidden;
+  clip-path: inset(var(--header-h) 0 0 0);   /* овощи долетают до полоски шапки, не выше */
 }
 
 /* Векторная иллюстрация цеха: линии прорисовываются при загрузке
    (анимация внутри img/hero-art.svg) */
 .hero__art {
   position: absolute;
+  overflow: visible;          /* летящие овощи не обрезаются краем рисунка */
   left: 50%;
   top: 60%;
   width: 125%;
