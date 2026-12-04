@@ -879,7 +879,7 @@ a.menu__item { transition: opacity var(--t-fast) ease; }
   .entry__side {
     grid-column: 4;
     flex-direction: column;
-    align-items: flex-start;
+    align-items: flex-end;      /* кнопка по правому краю линии */
     justify-content: flex-start;
     gap: 20px;
   }
