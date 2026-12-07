@@ -173,6 +173,23 @@
     showTocBtn();
   }
 
+  /* Согласие на cookie: показываем, пока посетитель не нажал «Подтвердить» */
+
+  var cookie = document.querySelector('[data-cookie]');
+
+  if (cookie) {
+    var KEY = 'cookie-consent';
+    var agreed = false;
+    try { agreed = localStorage.getItem(KEY) === '1'; } catch (e) {}
+    if (!agreed) {
+      cookie.hidden = false;
+      cookie.querySelector('[data-cookie-ok]').addEventListener('click', function () {
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+        cookie.hidden = true;
+      });
+    }
+  }
+
   /* Кнопка «наверх» -------------------------------------------------------- */
 
   var toTop = document.querySelector('[data-to-top]');

@@ -1803,6 +1803,36 @@ html { scroll-behavior: smooth; }
   }
 }
 
+/* Согласие на cookie — как на pravo.ru: текст оператора Право.ru, одна кнопка */
+
+.cookie {
+  position: fixed;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: var(--pad);
+  z-index: 30;                  /* выше «наверх» и «Содержания» */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.cookie[hidden] { display: none; }
+
+.cookie__text a { text-decoration: underline; text-underline-offset: .2em; }
+
+@media (min-width: 1024px) {
+  .cookie { right: auto; width: 527px; }
+}
+
+@media (hover: hover) {
+  .cookie__btn:hover { background: var(--c-accent); color: var(--c-paper); }
+}
+
 /* Кнопка «наверх»: появляется, когда страницу прокрутили вниз ------------- */
 
 .to-top {
