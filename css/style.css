@@ -932,8 +932,9 @@ a.menu__item { transition: opacity var(--t-fast) ease; }
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin-top: 40px;
 }
+
+.footer__contacts + .footer__legal { margin-top: 40px; }
 
 .footer__legal p { opacity: var(--o-faint); }
 
